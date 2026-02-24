@@ -15,6 +15,14 @@ abstract class Controller
         extract($params, EXTR_SKIP);
         $csrf = $this->container->get(Csrf::class);
         $auth = $this->container->get(Auth::class);
+        $baseUrl = rtrim((string)($this->container->config['app']['base_url'] ?? ''), '/');
+        if ($baseUrl === '') {
+            $scriptName = (string)($_SERVER['SCRIPT_NAME'] ?? '');
+            $basePath = rtrim(str_replace('\\', '/', dirname($scriptName)), '/');
+            if ($basePath !== '' && $basePath !== '/') {
+                $baseUrl = $basePath;
+            }
+        }
 
         require dirname(__DIR__) . "/Views/{$template}.php";
     }

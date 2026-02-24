@@ -14,7 +14,7 @@ ob_start();
       <li>تعداد خطا: <?= (int)$report['errors'] ?></li>
     </ul>
     <div class="mt-3">
-      <a class="btn btn-outline-primary" href="/personnel">بازگشت به لیست پرسنل</a>
+  <a class="btn btn-outline-primary" href="<?= $baseUrl ?>/personnel">بازگشت به لیست پرسنل</a>
     </div>
   </div>
 </div>

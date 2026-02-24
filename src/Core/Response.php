@@ -7,6 +7,19 @@ final class Response
 {
     public static function redirect(string $to): never
     {
+        $baseUrl = rtrim((string)($_ENV['APP_BASE_URL'] ?? ''), '/');
+        if ($baseUrl === '') {
+            $scriptName = (string)($_SERVER['SCRIPT_NAME'] ?? '');
+            $basePath = rtrim(str_replace('\\', '/', dirname($scriptName)), '/');
+            if ($basePath !== '' && $basePath !== '/') {
+                $baseUrl = $basePath;
+            }
+        }
+
+        if ($to !== '' && str_starts_with($to, '/') && $baseUrl !== '') {
+            $to = $baseUrl . $to;
+        }
+
         header("Location: {$to}", true, 302);
         exit;
     }

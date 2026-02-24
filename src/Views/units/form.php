@@ -22,7 +22,7 @@ ob_start();
           </div>
           <div class="d-flex gap-2">
             <button class="btn btn-primary" type="submit">ذخیره</button>
-            <a class="btn btn-outline-secondary" href="/units">بازگشت</a>
+      <a class="btn btn-outline-secondary" href="<?= $baseUrl ?>/units">بازگشت</a>
           </div>
         </form>
       </div>

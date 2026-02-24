@@ -33,6 +33,21 @@ final class User
         return $row ? self::fromRow($row) : null;
     }
 
+    /**
+     * @return array<int, self>
+     */
+    public static function list(Database $db, ?string $role = null): array
+    {
+        if ($role !== null) {
+            $stmt = $db->pdo()->prepare('SELECT * FROM users WHERE role = :r ORDER BY id DESC');
+            $stmt->execute(['r' => $role]);
+        } else {
+            $stmt = $db->pdo()->query('SELECT * FROM users ORDER BY id DESC');
+        }
+        $rows = $stmt->fetchAll();
+        return array_map(fn ($r) => self::fromRow($r), $rows);
+    }
+
     public static function create(Database $db, array $data): int
     {
         $stmt = $db->pdo()->prepare(
@@ -50,6 +65,24 @@ final class User
         return (int)$db->pdo()->lastInsertId();
     }
 
+    public static function update(Database $db, int $id, array $data): void
+    {
+        $stmt = $db->pdo()->prepare(
+            'UPDATE users
+             SET username = :u, password_hash = :p, role = :r, unit_id = :uid, personnel_id = :pid, status = :s
+             WHERE id = :id'
+        );
+        $stmt->execute([
+            'u' => $data['username'],
+            'p' => $data['password_hash'],
+            'r' => $data['role'],
+            'uid' => $data['unit_id'] ?? null,
+            'pid' => $data['personnel_id'] ?? null,
+            's' => $data['status'] ?? 'active',
+            'id' => $id,
+        ]);
+    }
+
     public static function updateLinks(Database $db, int $id, ?int $unitId, ?int $personnelId): void
     {
         $stmt = $db->pdo()->prepare('UPDATE users SET unit_id = :uid, personnel_id = :pid WHERE id = :id');
@@ -60,6 +93,12 @@ final class User
     {
         $stmt = $db->pdo()->prepare('UPDATE users SET status = :s WHERE id = :id');
         $stmt->execute(['s' => $status, 'id' => $id]);
+    }
+
+    public static function delete(Database $db, int $id): void
+    {
+        $stmt = $db->pdo()->prepare('DELETE FROM users WHERE id = :id');
+        $stmt->execute(['id' => $id]);
     }
 
     /**

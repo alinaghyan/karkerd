@@ -40,6 +40,14 @@ final class OrganizationalUnit
         return $row ? self::fromRow($row) : null;
     }
 
+    public static function findByCode(Database $db, string $code): ?self
+    {
+        $stmt = $db->pdo()->prepare('SELECT id, unit_name, unit_code, status FROM organizational_units WHERE unit_code = :c LIMIT 1');
+        $stmt->execute(['c' => $code]);
+        $row = $stmt->fetch();
+        return $row ? self::fromRow($row) : null;
+    }
+
     public static function create(Database $db, string $name, string $code): int
     {
         $stmt = $db->pdo()->prepare('INSERT INTO organizational_units (unit_name, unit_code, status) VALUES (:n, :c, :s)');

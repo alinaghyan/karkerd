@@ -9,8 +9,8 @@ ob_start();
     <div class="text-muted">برای ادامه، وارد شوید.</div>
   <?php else: ?>
     <div class="d-flex flex-wrap gap-2 mt-3">
-      <a class="btn btn-outline-primary" href="/units">واحدها</a>
-      <a class="btn btn-outline-primary" href="/personnel">پرسنل</a>
+      <a class="btn btn-outline-primary" href="<?= $baseUrl ?>/units">واحدها</a>
+      <a class="btn btn-outline-primary" href="<?= $baseUrl ?>/personnel">پرسنل</a>
     </div>
   <?php endif; ?>
 </div>

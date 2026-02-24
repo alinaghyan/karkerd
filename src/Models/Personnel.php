@@ -48,6 +48,25 @@ final class Personnel
         return $row ? self::fromRow($row) : null;
     }
 
+    public static function findByPersonnelCode(Database $db, string $personnelCode): ?self
+    {
+        $stmt = $db->pdo()->prepare('SELECT * FROM personnel WHERE personnel_code = :pc LIMIT 1');
+        $stmt->execute(['pc' => $personnelCode]);
+        $row = $stmt->fetch();
+        return $row ? self::fromRow($row) : null;
+    }
+
+    /**
+     * @return array<int, self>
+     */
+    public static function listByUnit(Database $db, int $unitId): array
+    {
+        $stmt = $db->pdo()->prepare('SELECT * FROM personnel WHERE unit_id = :u AND status = :s ORDER BY last_name, first_name');
+        $stmt->execute(['u' => $unitId, 's' => 'active']);
+        $rows = $stmt->fetchAll();
+        return array_map(fn ($r) => self::fromRow($r), $rows);
+    }
+
     public static function create(Database $db, array $data): int
     {
         $stmt = $db->pdo()->prepare(

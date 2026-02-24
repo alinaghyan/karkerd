@@ -11,7 +11,7 @@ ob_start();
         <div class="text-muted small mb-3">
           ستون‌ها: کد پرسنلی، نام، نام خانوادگی، کد ملی، واحد سازمانی
         </div>
-        <form method="post" action="/personnel/import" enctype="multipart/form-data">
+    <form method="post" action="<?= $baseUrl ?>/personnel/import" enctype="multipart/form-data">
           <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf->token($session), ENT_QUOTES, 'UTF-8') ?>">
           <div class="mb-3">
             <label class="form-label">فایل اکسل</label>
@@ -19,7 +19,7 @@ ob_start();
           </div>
           <div class="d-flex gap-2">
             <button class="btn btn-primary" type="submit">شروع واردسازی</button>
-            <a class="btn btn-outline-secondary" href="/personnel">بازگشت</a>
+      <a class="btn btn-outline-secondary" href="<?= $baseUrl ?>/personnel">بازگشت</a>
           </div>
         </form>
       </div>

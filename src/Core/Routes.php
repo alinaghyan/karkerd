@@ -12,10 +12,11 @@ final class Routes
 {
     public static function register(Router $router): void
     {
-        $router->get('/', HomeController::class, 'index');
+        $router->get('/', AuthController::class, 'entry');
         $router->get('/login', AuthController::class, 'showLogin');
         $router->post('/login', AuthController::class, 'login');
         $router->post('/logout', AuthController::class, 'logout');
+        $router->get('/dashboard', HomeController::class, 'index');
 
         $router->get('/units', UnitsController::class, 'index');
         $router->get('/units/create', UnitsController::class, 'createForm');

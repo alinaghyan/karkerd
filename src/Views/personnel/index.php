@@ -9,7 +9,7 @@ ob_start();
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h1 class="h5 m-0">پرسنل</h1>
   <?php if ($user && $user->role === App\Core\Roles::HR_MANAGER): ?>
-    <a class="btn btn-primary btn-sm" href="/personnel/create">ایجاد پرسنل</a>
+      <a class="btn btn-primary btn-sm" href="<?= $baseUrl ?>/personnel/create">ایجاد پرسنل</a>
   <?php endif; ?>
 </div>
 <div class="card">
@@ -41,14 +41,14 @@ ob_start();
             </td>
             <?php if ($user && $user->role === App\Core\Roles::HR_MANAGER): ?>
               <td class="text-end">
-                <a class="btn btn-outline-secondary btn-sm" href="/personnel/edit?id=<?= (int)$p->id ?>">ویرایش</a>
-                <form method="post" action="/personnel/toggle" class="d-inline">
+                    <a class="btn btn-outline-secondary btn-sm" href="<?= $baseUrl ?>/personnel/edit?id=<?= (int)$p->id ?>">ویرایش</a>
+                    <form method="post" action="<?= $baseUrl ?>/personnel/toggle" class="d-inline">
                   <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf->token($session), ENT_QUOTES, 'UTF-8') ?>">
                   <input type="hidden" name="id" value="<?= (int)$p->id ?>">
                   <input type="hidden" name="status" value="<?= $p->status === 'active' ? 'inactive' : 'active' ?>">
                   <button class="btn btn-outline-warning btn-sm" type="submit"><?= $p->status === 'active' ? 'غیرفعال' : 'فعال' ?></button>
                 </form>
-                <form method="post" action="/personnel/delete" class="d-inline" onsubmit="return confirm('حذف شود؟')">
+                    <form method="post" action="<?= $baseUrl ?>/personnel/delete" class="d-inline" onsubmit="return confirm('حذف شود؟')">
                   <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf->token($session), ENT_QUOTES, 'UTF-8') ?>">
                   <input type="hidden" name="id" value="<?= (int)$p->id ?>">
                   <button class="btn btn-outline-danger btn-sm" type="submit">حذف</button>

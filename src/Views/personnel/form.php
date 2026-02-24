@@ -44,7 +44,7 @@ ob_start();
           </div>
           <div class="d-flex gap-2">
             <button class="btn btn-primary" type="submit">ذخیره</button>
-            <a class="btn btn-outline-secondary" href="/personnel">بازگشت</a>
+      <a class="btn btn-outline-secondary" href="<?= $baseUrl ?>/personnel">بازگشت</a>
           </div>
         </form>
       </div>

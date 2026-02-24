@@ -8,7 +8,7 @@ ob_start();
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h1 class="h5 m-0">واحدهای سازمانی</h1>
   <?php if ($user && $user->role === App\Core\Roles::HR_MANAGER): ?>
-    <a class="btn btn-primary btn-sm" href="/units/create">ایجاد واحد</a>
+      <a class="btn btn-primary btn-sm" href="<?= $baseUrl ?>/units/create">ایجاد واحد</a>
   <?php endif; ?>
 </div>
 <div class="card">
@@ -34,14 +34,14 @@ ob_start();
             </td>
             <?php if ($user && $user->role === App\Core\Roles::HR_MANAGER): ?>
               <td class="text-end">
-                <a class="btn btn-outline-secondary btn-sm" href="/units/edit?id=<?= (int)$u->id ?>">ویرایش</a>
-                <form method="post" action="/units/toggle" class="d-inline">
+                    <a class="btn btn-outline-secondary btn-sm" href="<?= $baseUrl ?>/units/edit?id=<?= (int)$u->id ?>">ویرایش</a>
+                    <form method="post" action="<?= $baseUrl ?>/units/toggle" class="d-inline">
                   <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf->token($session), ENT_QUOTES, 'UTF-8') ?>">
                   <input type="hidden" name="id" value="<?= (int)$u->id ?>">
                   <input type="hidden" name="status" value="<?= $u->status === 'active' ? 'inactive' : 'active' ?>">
                   <button class="btn btn-outline-warning btn-sm" type="submit"><?= $u->status === 'active' ? 'غیرفعال' : 'فعال' ?></button>
                 </form>
-                <form method="post" action="/units/delete" class="d-inline" onsubmit="return confirm('حذف شود؟')">
+                    <form method="post" action="<?= $baseUrl ?>/units/delete" class="d-inline" onsubmit="return confirm('حذف شود؟')">
                   <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf->token($session), ENT_QUOTES, 'UTF-8') ?>">
                   <input type="hidden" name="id" value="<?= (int)$u->id ?>">
                   <button class="btn btn-outline-danger btn-sm" type="submit">حذف</button>

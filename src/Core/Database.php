@@ -28,7 +28,12 @@ final class Database
             ]);
         } catch (PDOException $e) {
             http_response_code(500);
-            echo 'Database connection failed.';
+            $debug = filter_var($_ENV['APP_DEBUG'] ?? false, FILTER_VALIDATE_BOOL);
+            $message = 'Database connection failed.';
+            if ($debug) {
+                $message .= ' ' . $e->getMessage();
+            }
+            echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
             exit;
         }
 
